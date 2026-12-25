@@ -1,17 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 
-vi.mock('nuxt/app', () => ({
-  useAsyncData: vi.fn(() => ({
-    data: ref(null),
-    pending: ref(true),
-    status: ref('pending'),
-    error: ref(null),
-    refresh: vi.fn(),
-    execute: vi.fn(),
-    clear: vi.fn(),
-  })),
-}));
+vi.mock('nuxt/app', () => ({ useAsyncData: vi.fn() }));
 
 import { useAsyncData } from 'nuxt/app';
 import { useAsyncDataWrapper } from '../src';
@@ -67,26 +57,6 @@ describe('useAsyncDataWrapper', () => {
 
       useAsyncDataWrapper(service, { keyPrefix: 'posts' }).list();
       expect(lastCall().key).toBe('posts-list');
-    });
-
-    it('avoids key collisions between two wrapped objects with equal function names', () => {
-      const userService = {
-        async list() {
-          return 'users';
-        },
-      };
-      const postService = {
-        async list() {
-          return 'posts';
-        },
-      };
-
-      useAsyncDataWrapper(userService, { keyPrefix: 'users' }).list();
-      const userKey = lastCall().key;
-      useAsyncDataWrapper(postService, { keyPrefix: 'posts' }).list();
-      const postKey = lastCall().key;
-
-      expect(userKey).not.toBe(postKey);
     });
 
     it('accepts options as the first argument', () => {

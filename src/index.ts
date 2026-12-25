@@ -151,13 +151,9 @@ function getWrappedFunctionWithoutArgs<T extends () => Promise<any>>(
   originalFunction: T,
   options: AsyncDataOptions<Awaited<ReturnType<T>>>,
 ): AsyncDataResult<Awaited<ReturnType<T>>> {
-  return useAsyncData(
-    dataKey,
-    async () => originalFunction(),
-    {
-      ...options,
-    },
-  );
+  return useAsyncData(dataKey, async () => originalFunction(), {
+    ...options,
+  });
 }
 
 function normalizeWatchSources(
